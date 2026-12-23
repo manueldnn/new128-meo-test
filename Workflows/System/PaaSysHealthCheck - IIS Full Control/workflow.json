@@ -1,0 +1,337 @@
+{
+  "InputFields": [],
+  "OutputFields": [
+    {
+      "Id": 87,
+      "Name": "AlertsJson",
+      "DefaultValue": "[[AlertsJson]]",
+      "Type": "Output",
+      "InputType": "Text",
+      "EntityVersionId": null,
+      "WorkflowId": 73,
+      "ContractFieldId": null,
+      "IsDeleted": false,
+      "Required": false,
+      "Description": null,
+      "OrderIndex": 0
+    }
+  ],
+  "Id": 73,
+  "GlobalId": "b07df70b-cf87-44b3-aa96-c9dc58388ff1",
+  "ContractId": null,
+  "ConfigGenerationGlobalId": "b07df70b-cf87-44b3-aa96-c9dc58388ff1",
+  "EnvironmentId": 1,
+  "Name": "PaaSysHealthCheck - IIS Full Control",
+  "Description": "System Workflow - HealthCheck IIS User has necessary rights",
+  "IsDebug": false,
+  "IsSystem": true,
+  "ActionList": {
+    "Id": 2434,
+    "GlobalId": "c2c17e4f-8e12-47a0-aab1-4d6fb8fd27cb",
+    "Actions": [
+      {
+        "Id": 1748,
+        "GlobalId": "00000000-0000-0000-0000-000000000000",
+        "Description": "Initialize",
+        "ActionErrorMessage": null,
+        "ActionStackId": 2434,
+        "ActionType": "ApplyTokens",
+        "Condition": null,
+        "IsDeleted": false,
+        "IsDisabled": false,
+        "OrderIndex": 0,
+        "DiagramUID": "Activity_08uz78x",
+        "ActionParameters": [
+          {
+            "Id": 8693,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1748,
+            "Name": "TokenizeTokenNames",
+            "Value": null,
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          },
+          {
+            "Id": 8694,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1748,
+            "Name": "RecursionCount",
+            "Value": "1",
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          },
+          {
+            "Id": 8695,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1748,
+            "Name": "Tokens",
+            "Value": [
+              {
+                "name": "resourceId",
+                "value": "health.iis.rights"
+              },
+              {
+                "name": "severity",
+                "value": "Medium"
+              },
+              {
+                "name": "properties:paa_preventMajorUpgrades",
+                "value": "true"
+              },
+              {
+                "name": "properties:paa_preventHotfixes",
+                "value": "true"
+              }
+            ],
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          }
+        ],
+        "Parameters": {},
+        "Metadata": {},
+        "HasActionParameters": false
+      },
+      {
+        "Id": 1749,
+        "GlobalId": "00000000-0000-0000-0000-000000000000",
+        "Description": "Check FullControl for the IIS identity on configured DNN paths only",
+        "ActionErrorMessage": null,
+        "ActionStackId": 2434,
+        "ActionType": "RunPowerShellScript",
+        "Condition": null,
+        "IsDeleted": false,
+        "IsDisabled": false,
+        "OrderIndex": 1,
+        "DiagramUID": "Activity_1ytj8qs",
+        "ActionParameters": [
+          {
+            "Id": 8696,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1749,
+            "Name": "Script",
+            "Value": "# ============================================================================\r\n# DNN / Plant an App - Targeted IIS FullControl Check\r\n#\r\n# PURPOSE\r\n# -------\r\n# Verify that the Windows identity executing this Plant an App workflow has\r\n# effective FullControl over a configured set of paths beneath the current\r\n# DNN application root (the paths a DNN upgrade or extension install writes).\r\n#\r\n# CONFIGURATION\r\n# -------------\r\n# Edit $pathsToCheck below. Each entry has:\r\n#\r\n#   Path     Path relative to the DNN root. '\\' means the root itself.\r\n#   Recurse  $true  = the folder and every file/folder beneath it.\r\n#            $false = the folder itself and the files directly inside it\r\n#                     only. Subfolders are NOT checked.\r\n#\r\n# A configured path that does not exist is NOT a failure; it is reported in\r\n# MissingPaths. A path that resolves outside the DNN root is a configuration\r\n# error; it is reported in InvalidPaths and forces Pass=false.\r\n#\r\n# SAFETY\r\n# ------\r\n# Read-only.\r\n# Does not create, modify, rename, delete, or change permissions on anything.\r\n#\r\n# OUTPUT\r\n# ------\r\n# Exactly one compact JSON object:\r\n#\r\n# {\r\n#   \"Pass\": true,\r\n#   \"IISIdentity\": \"IIS APPPOOL\\\\MyAppPool\",\r\n#   \"NumberFail\": 0,\r\n#   \"FailedPaths\": [],\r\n#   \"SiteRoot\": \"C:\\\\inetpub\\\\MySite\\\\\",\r\n#   \"NumberChecked\": 1234,\r\n#   \"ScanComplete\": true,\r\n#   \"PathsScanned\": [\"\\\\ (non-recursive)\", \"\\\\bin (recursive)\"],\r\n#   \"MissingPaths\": [],\r\n#   \"InvalidPaths\": []\r\n# }\r\n#\r\n# FailedPaths contains at most the first 5 failures.\r\n# NumberFail is the total number of discovered failing filesystem objects.\r\n# A filesystem object also fails if its security descriptor cannot be read.\r\n# ============================================================================\r\n\r\n$ErrorActionPreference = \"Stop\"\r\n\r\n# ----------------------------------------------------------------------------\r\n# CONFIGURATION - paths to check, relative to the DNN application root.\r\n# Portals\\{id} folders are intentionally excluded (potentially very large).\r\n# ----------------------------------------------------------------------------\r\n\r\n$pathsToCheck = @(\r\n    @{ Path = '\\';                    Recurse = $false }\r\n    @{ Path = '\\App_Data';            Recurse = $true  }\r\n    @{ Path = '\\bin';                 Recurse = $true  }\r\n    @{ Path = '\\DesktopModules';      Recurse = $true  }\r\n    @{ Path = '\\Portals\\_default';    Recurse = $true  }\r\n    @{ Path = '\\Install';             Recurse = $true  }\r\n    @{ Path = '\\Providers';           Recurse = $true  }\r\n    @{ Path = '\\Resources';           Recurse = $true  }\r\n    @{ Path = '\\Config';              Recurse = $true  }\r\n    @{ Path = '\\App_GlobalResources'; Recurse = $true  }\r\n    @{ Path = '\\admin';               Recurse = $true  }\r\n    @{ Path = '\\controls';            Recurse = $true  }\r\n    @{ Path = '\\js';                  Recurse = $true  }\r\n    @{ Path = '\\App_Browsers';        Recurse = $true  }\r\n    @{ Path = '\\Documentation';       Recurse = $true  }\r\n    @{ Path = '\\Licenses';            Recurse = $true  }\r\n)\r\n\r\n# ----------------------------------------------------------------------------\r\n\r\n$result = $null\r\n$tester = $null\r\n$siteRoot = $null\r\n$iisIdentity = \"\"\r\n$numberFail = 0\r\n$numberChecked = 0\r\n$failedPaths = New-Object System.Collections.ArrayList\r\n$failedLookup = @{}\r\n$checkedLookup = @{}\r\n$pathsScanned = New-Object System.Collections.ArrayList\r\n$missingPaths = New-Object System.Collections.ArrayList\r\n$invalidPaths = New-Object System.Collections.ArrayList\r\n$scanComplete = $true\r\n\r\nfunction Add-Failure {\r\n    param([string]$Path)\r\n\r\n    if ([string]::IsNullOrWhiteSpace($Path)) {\r\n        $Path = \"(unknown)\"\r\n    }\r\n\r\n    $key = $Path.ToLowerInvariant()\r\n\r\n    if (-not $script:failedLookup.ContainsKey($key)) {\r\n        $script:failedLookup[$key] = $true\r\n        $script:numberFail++\r\n\r\n        if ($script:failedPaths.Count -lt 5) {\r\n            [void]$script:failedPaths.Add($Path)\r\n        }\r\n    }\r\n}\r\n\r\ntry {\r\n    if ($null -eq $pathsToCheck -or @($pathsToCheck).Count -eq 0) {\r\n        throw \"No paths are configured in `$pathsToCheck.\"\r\n    }\r\n\r\n    # ------------------------------------------------------------------------\r\n    # Determine the current Windows / IIS identity.\r\n    # ------------------------------------------------------------------------\r\n\r\n    $identity = [System.Security.Principal.WindowsIdentity]::GetCurrent()\r\n\r\n    if ($null -eq $identity) {\r\n        throw \"Unable to determine the current Windows identity.\"\r\n    }\r\n\r\n    $iisIdentity = $identity.Name\r\n\r\n    if ([string]::IsNullOrWhiteSpace($iisIdentity)) {\r\n        $iisIdentity = $identity.User.Value\r\n    }\r\n\r\n    # ------------------------------------------------------------------------\r\n    # Determine the current DNN application physical root.\r\n    #\r\n    # Prefer ASP.NET's application physical path. Fall back to the current\r\n    # AppDomain/current directory only when they look like a DNN application.\r\n    # ------------------------------------------------------------------------\r\n\r\n    $candidateRoots = New-Object System.Collections.ArrayList\r\n\r\n    function Add-CandidateRoot {\r\n        param([string]$Path)\r\n\r\n        if ([string]::IsNullOrWhiteSpace($Path)) {\r\n            return\r\n        }\r\n\r\n        try {\r\n            $fullPath = [System.IO.Path]::GetFullPath($Path)\r\n        }\r\n        catch {\r\n            return\r\n        }\r\n\r\n        foreach ($existing in $script:candidateRoots) {\r\n            if ([System.StringComparer]::OrdinalIgnoreCase.Equals(\r\n                $existing,\r\n                $fullPath\r\n            )) {\r\n                return\r\n            }\r\n        }\r\n\r\n        [void]$script:candidateRoots.Add($fullPath)\r\n    }\r\n\r\n    try {\r\n        Add-Type -AssemblyName System.Web -ErrorAction Stop | Out-Null\r\n\r\n        Add-CandidateRoot `\r\n            ([System.Web.Hosting.HostingEnvironment]::ApplicationPhysicalPath)\r\n\r\n        Add-CandidateRoot `\r\n            ([System.Web.HttpRuntime]::AppDomainAppPath)\r\n\r\n        try {\r\n            Add-CandidateRoot `\r\n                ([System.Web.Hosting.HostingEnvironment]::MapPath(\"~\"))\r\n        }\r\n        catch {\r\n            # MapPath is only another candidate-resolution mechanism.\r\n        }\r\n    }\r\n    catch {\r\n        # Continue with non-System.Web candidates.\r\n    }\r\n\r\n    Add-CandidateRoot ([AppDomain]::CurrentDomain.BaseDirectory)\r\n    Add-CandidateRoot ([Environment]::CurrentDirectory)\r\n\r\n    foreach ($candidate in $candidateRoots) {\r\n        $webConfig = [System.IO.Path]::Combine($candidate, \"web.config\")\r\n        $binPath = [System.IO.Path]::Combine($candidate, \"bin\")\r\n\r\n        if (\r\n            [System.IO.File]::Exists($webConfig) -and\r\n            [System.IO.Directory]::Exists($binPath)\r\n        ) {\r\n            $siteRoot = $candidate\r\n            break\r\n        }\r\n    }\r\n\r\n    if ([string]::IsNullOrWhiteSpace($siteRoot)) {\r\n        throw \"Unable to determine the current DNN application root.\"\r\n    }\r\n\r\n    $siteRootTrimmed = $siteRoot.TrimEnd('\\')\r\n\r\n    # ------------------------------------------------------------------------\r\n    # Load an effective-access tester.\r\n    #\r\n    # This calls the Windows AccessCheck API using an impersonation copy of\r\n    # the CURRENT process token. Windows therefore evaluates the actual user,\r\n    # group memberships, inherited permissions, Allow ACEs, Deny ACEs, etc.\r\n    #\r\n    # FILE_ALL_ACCESS / FileSystemRights.FullControl = 0x001F01FF.\r\n    # ------------------------------------------------------------------------\r\n\r\n    if ($null -eq (\"PaaFileAccessTester\" -as [type])) {\r\n\r\n        $source = @'\r\nusing System;\r\nusing System.ComponentModel;\r\nusing System.IO;\r\nusing System.Runtime.InteropServices;\r\nusing System.Security.AccessControl;\r\n\r\npublic sealed class PaaFileAccessTester : IDisposable\r\n{\r\n    private const uint TOKEN_DUPLICATE = 0x0002;\r\n    private const uint TOKEN_QUERY     = 0x0008;\r\n\r\n    private const int SecurityImpersonation = 2;\r\n\r\n    // Equivalent to FileSystemRights.FullControl / FILE_ALL_ACCESS.\r\n    private const uint FILE_ALL_ACCESS = 0x001F01FF;\r\n\r\n    private const int ERROR_INSUFFICIENT_BUFFER = 122;\r\n\r\n    private IntPtr impersonationToken = IntPtr.Zero;\r\n\r\n    [StructLayout(LayoutKind.Sequential)]\r\n    private struct GENERIC_MAPPING\r\n    {\r\n        public uint GenericRead;\r\n        public uint GenericWrite;\r\n        public uint GenericExecute;\r\n        public uint GenericAll;\r\n    }\r\n\r\n    [DllImport(\"kernel32.dll\")]\r\n    private static extern IntPtr GetCurrentProcess();\r\n\r\n    [DllImport(\"kernel32.dll\", SetLastError = true)]\r\n    private static extern bool CloseHandle(IntPtr handle);\r\n\r\n    [DllImport(\"advapi32.dll\", SetLastError = true)]\r\n    private static extern bool OpenProcessToken(\r\n        IntPtr ProcessHandle,\r\n        uint DesiredAccess,\r\n        out IntPtr TokenHandle\r\n    );\r\n\r\n    [DllImport(\"advapi32.dll\", SetLastError = true)]\r\n    private static extern bool DuplicateToken(\r\n        IntPtr ExistingTokenHandle,\r\n        int ImpersonationLevel,\r\n        out IntPtr DuplicateTokenHandle\r\n    );\r\n\r\n    [DllImport(\"advapi32.dll\", SetLastError = true)]\r\n    private static extern bool AccessCheck(\r\n        byte[] pSecurityDescriptor,\r\n        IntPtr ClientToken,\r\n        uint DesiredAccess,\r\n        ref GENERIC_MAPPING GenericMapping,\r\n        IntPtr PrivilegeSet,\r\n        ref uint PrivilegeSetLength,\r\n        out uint GrantedAccess,\r\n        out bool AccessStatus\r\n    );\r\n\r\n    public PaaFileAccessTester()\r\n    {\r\n        IntPtr processToken = IntPtr.Zero;\r\n\r\n        try\r\n        {\r\n            if (!OpenProcessToken(\r\n                GetCurrentProcess(),\r\n                TOKEN_QUERY | TOKEN_DUPLICATE,\r\n                out processToken))\r\n            {\r\n                throw new Win32Exception(Marshal.GetLastWin32Error());\r\n            }\r\n\r\n            if (!DuplicateToken(\r\n                processToken,\r\n                SecurityImpersonation,\r\n                out impersonationToken))\r\n            {\r\n                throw new Win32Exception(Marshal.GetLastWin32Error());\r\n            }\r\n        }\r\n        finally\r\n        {\r\n            if (processToken != IntPtr.Zero)\r\n            {\r\n                CloseHandle(processToken);\r\n            }\r\n        }\r\n    }\r\n\r\n    private static byte[] GetSecurityDescriptor(string path)\r\n    {\r\n        FileAttributes attributes = File.GetAttributes(path);\r\n\r\n        FileSystemSecurity security;\r\n\r\n        AccessControlSections sections =\r\n            AccessControlSections.Access |\r\n            AccessControlSections.Owner |\r\n            AccessControlSections.Group;\r\n\r\n        if ((attributes & FileAttributes.Directory) ==\r\n            FileAttributes.Directory)\r\n        {\r\n            security = Directory.GetAccessControl(path, sections);\r\n        }\r\n        else\r\n        {\r\n            security = File.GetAccessControl(path, sections);\r\n        }\r\n\r\n        return security.GetSecurityDescriptorBinaryForm();\r\n    }\r\n\r\n    public bool HasFullControl(string path)\r\n    {\r\n        if (impersonationToken == IntPtr.Zero)\r\n        {\r\n            throw new ObjectDisposedException(\"PaaFileAccessTester\");\r\n        }\r\n\r\n        byte[] securityDescriptor = GetSecurityDescriptor(path);\r\n\r\n        // Standard Windows file-object mappings.\r\n        GENERIC_MAPPING mapping = new GENERIC_MAPPING();\r\n\r\n        mapping.GenericRead    = 0x00120089;\r\n        mapping.GenericWrite   = 0x00120116;\r\n        mapping.GenericExecute = 0x001200A0;\r\n        mapping.GenericAll     = FILE_ALL_ACCESS;\r\n\r\n        uint privilegeSetLength = 0;\r\n        uint grantedAccess;\r\n        bool accessStatus;\r\n\r\n        // First call obtains the required PRIVILEGE_SET buffer size.\r\n        bool firstResult = AccessCheck(\r\n            securityDescriptor,\r\n            impersonationToken,\r\n            FILE_ALL_ACCESS,\r\n            ref mapping,\r\n            IntPtr.Zero,\r\n            ref privilegeSetLength,\r\n            out grantedAccess,\r\n            out accessStatus\r\n        );\r\n\r\n        if (firstResult)\r\n        {\r\n            return accessStatus;\r\n        }\r\n\r\n        int firstError = Marshal.GetLastWin32Error();\r\n\r\n        if (firstError != ERROR_INSUFFICIENT_BUFFER)\r\n        {\r\n            throw new Win32Exception(firstError);\r\n        }\r\n\r\n        IntPtr privilegeSet = Marshal.AllocHGlobal(\r\n            checked((int)privilegeSetLength)\r\n        );\r\n\r\n        try\r\n        {\r\n            bool result = AccessCheck(\r\n                securityDescriptor,\r\n                impersonationToken,\r\n                FILE_ALL_ACCESS,\r\n                ref mapping,\r\n                privilegeSet,\r\n                ref privilegeSetLength,\r\n                out grantedAccess,\r\n                out accessStatus\r\n            );\r\n\r\n            if (!result)\r\n            {\r\n                throw new Win32Exception(Marshal.GetLastWin32Error());\r\n            }\r\n\r\n            return accessStatus;\r\n        }\r\n        finally\r\n        {\r\n            Marshal.FreeHGlobal(privilegeSet);\r\n        }\r\n    }\r\n\r\n    public void Dispose()\r\n    {\r\n        if (impersonationToken != IntPtr.Zero)\r\n        {\r\n            CloseHandle(impersonationToken);\r\n            impersonationToken = IntPtr.Zero;\r\n        }\r\n\r\n        GC.SuppressFinalize(this);\r\n    }\r\n\r\n    ~PaaFileAccessTester()\r\n    {\r\n        Dispose();\r\n    }\r\n}\r\n'@\r\n\r\n        Add-Type `\r\n            -TypeDefinition $source `\r\n            -Language CSharp `\r\n            -ErrorAction Stop\r\n    }\r\n\r\n    $tester = New-Object PaaFileAccessTester\r\n\r\n    # ------------------------------------------------------------------------\r\n    # Test one filesystem object (each object is tested at most once, even\r\n    # when configured paths overlap).\r\n    # ------------------------------------------------------------------------\r\n\r\n    function Test-FullControl {\r\n        param([string]$Path)\r\n\r\n        $key = $Path.ToLowerInvariant()\r\n\r\n        if ($script:checkedLookup.ContainsKey($key)) {\r\n            return\r\n        }\r\n\r\n        $script:checkedLookup[$key] = $true\r\n        $script:numberChecked++\r\n\r\n        try {\r\n            $hasFullControl = $script:tester.HasFullControl($Path)\r\n\r\n            if (-not $hasFullControl) {\r\n                Add-Failure $Path\r\n            }\r\n        }\r\n        catch {\r\n            # Requirement: inability to prove FullControl counts as a failure.\r\n            Add-Failure $Path\r\n        }\r\n    }\r\n\r\n    # ------------------------------------------------------------------------\r\n    # Determine whether a resolved path exists.\r\n    #\r\n    # Returns 'Directory', 'File', 'Missing', or 'Unverifiable'.\r\n    #\r\n    # Directory.Exists / File.Exists return false on access errors as well as\r\n    # on true absence, so absence is confirmed by enumerating the parent.\r\n    # If the parent cannot be enumerated, existence cannot be proven either\r\n    # way and the path is treated as a failure rather than as missing.\r\n    # ------------------------------------------------------------------------\r\n\r\n    function Get-PathState {\r\n        param([string]$FullPath)\r\n\r\n        if ([System.IO.Directory]::Exists($FullPath)) {\r\n            return 'Directory'\r\n        }\r\n\r\n        if ([System.IO.File]::Exists($FullPath)) {\r\n            return 'File'\r\n        }\r\n\r\n        try {\r\n            $parent = [System.IO.Path]::GetDirectoryName($FullPath)\r\n            $leaf = [System.IO.Path]::GetFileName($FullPath)\r\n\r\n            $foundEntries = [System.IO.Directory]::GetFileSystemEntries(\r\n                $parent,\r\n                $leaf\r\n            )\r\n\r\n            if (@($foundEntries).Count -gt 0) {\r\n                return 'Unverifiable'\r\n            }\r\n\r\n            return 'Missing'\r\n        }\r\n        catch {\r\n            return 'Unverifiable'\r\n        }\r\n    }\r\n\r\n    # ------------------------------------------------------------------------\r\n    # Scan one configured directory.\r\n    #\r\n    # Each directory is enumerated individually rather than with\r\n    # Get-ChildItem -Recurse so that one inaccessible directory does not\r\n    # abort the entire scan.\r\n    #\r\n    # Recurse = $false: the directory and its immediate files only;\r\n    # subdirectories are skipped entirely.\r\n    # ------------------------------------------------------------------------\r\n\r\n    function Invoke-DirectoryScan {\r\n        param(\r\n            [string]$StartPath,\r\n            [bool]$Recurse\r\n        )\r\n\r\n        $directories = New-Object System.Collections.Stack\r\n        $directories.Push($StartPath)\r\n\r\n        while ($directories.Count -gt 0) {\r\n\r\n            $currentDirectory = [string]$directories.Pop()\r\n\r\n            Test-FullControl $currentDirectory\r\n\r\n            try {\r\n                $children = [System.IO.Directory]::GetFileSystemEntries(\r\n                    $currentDirectory\r\n                )\r\n            }\r\n            catch {\r\n                # If we cannot enumerate the directory, it cannot be\r\n                # completely verified. Count it as failed and continue.\r\n                Add-Failure $currentDirectory\r\n                $script:scanComplete = $false\r\n                continue\r\n            }\r\n\r\n            foreach ($child in $children) {\r\n\r\n                try {\r\n                    $attributes = [System.IO.File]::GetAttributes($child)\r\n                }\r\n                catch {\r\n                    Test-FullControl $child\r\n                    Add-Failure $child\r\n                    $script:scanComplete = $false\r\n                    continue\r\n                }\r\n\r\n                $isDirectory =\r\n                    (($attributes -band [System.IO.FileAttributes]::Directory) -ne 0)\r\n\r\n                $isReparsePoint =\r\n                    (($attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0)\r\n\r\n                if (-not $isDirectory) {\r\n                    Test-FullControl $child\r\n                    continue\r\n                }\r\n\r\n                if (-not $Recurse) {\r\n                    # Non-recursive entry: subdirectories are out of scope.\r\n                    continue\r\n                }\r\n\r\n                if ($isReparsePoint) {\r\n                    # Do not follow junctions/symlinks. Following one could\r\n                    # escape the DNN root or create a recursive loop.\r\n                    # Its descendants cannot safely be proven, so a PASS\r\n                    # must not be returned.\r\n                    Test-FullControl $child\r\n                    Add-Failure $child\r\n                    $script:scanComplete = $false\r\n                }\r\n                else {\r\n                    # Tested when popped.\r\n                    $directories.Push($child)\r\n                }\r\n            }\r\n        }\r\n    }\r\n\r\n    # ------------------------------------------------------------------------\r\n    # Process each configured path.\r\n    # ------------------------------------------------------------------------\r\n\r\n    foreach ($entry in $pathsToCheck) {\r\n\r\n        $configuredPath = [string]$entry.Path\r\n        $recurse = [bool]$entry.Recurse\r\n\r\n        if ($null -eq $configuredPath) {\r\n            $configuredPath = ''\r\n        }\r\n\r\n        $mode = if ($recurse) { 'recursive' } else { 'non-recursive' }\r\n        $label = \"$configuredPath ($mode)\"\r\n\r\n        # Strip leading separators so Path.Combine treats the value as\r\n        # relative to the DNN root ('\\' becomes the root itself).\r\n        $relativePath = $configuredPath.Trim().TrimStart('\\', '/')\r\n\r\n        try {\r\n            $fullPath = [System.IO.Path]::GetFullPath(\r\n                [System.IO.Path]::Combine($siteRootTrimmed, $relativePath)\r\n            )\r\n        }\r\n        catch {\r\n            [void]$invalidPaths.Add($configuredPath)\r\n            continue\r\n        }\r\n\r\n        $fullPathTrimmed = $fullPath.TrimEnd('\\')\r\n\r\n        # Reject anything that resolves outside the DNN root (e.g. '..\\x'\r\n        # or an absolute path such as 'C:\\Windows').\r\n        $isInsideRoot =\r\n            [System.StringComparer]::OrdinalIgnoreCase.Equals(\r\n                $fullPathTrimmed,\r\n                $siteRootTrimmed\r\n            ) -or\r\n            $fullPathTrimmed.StartsWith(\r\n                $siteRootTrimmed + '\\',\r\n                [System.StringComparison]::OrdinalIgnoreCase\r\n            )\r\n\r\n        if (-not $isInsideRoot) {\r\n            [void]$invalidPaths.Add($configuredPath)\r\n            continue\r\n        }\r\n\r\n        $state = Get-PathState $fullPathTrimmed\r\n\r\n        switch ($state) {\r\n\r\n            'Missing' {\r\n                [void]$missingPaths.Add($configuredPath)\r\n            }\r\n\r\n            'Unverifiable' {\r\n                [void]$pathsScanned.Add($label)\r\n                Add-Failure $fullPathTrimmed\r\n                $scanComplete = $false\r\n            }\r\n\r\n            'File' {\r\n                [void]$pathsScanned.Add($label)\r\n                Test-FullControl $fullPathTrimmed\r\n            }\r\n\r\n            'Directory' {\r\n                [void]$pathsScanned.Add($label)\r\n\r\n                $startAttributes = $null\r\n\r\n                try {\r\n                    $startAttributes =\r\n                        [System.IO.File]::GetAttributes($fullPathTrimmed)\r\n                }\r\n                catch {\r\n                    Test-FullControl $fullPathTrimmed\r\n                    Add-Failure $fullPathTrimmed\r\n                    $scanComplete = $false\r\n                    break\r\n                }\r\n\r\n                $startIsReparsePoint =\r\n                    (($startAttributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0)\r\n\r\n                if ($startIsReparsePoint -and $recurse) {\r\n                    # Same rule as nested junctions/symlinks.\r\n                    Test-FullControl $fullPathTrimmed\r\n                    Add-Failure $fullPathTrimmed\r\n                    $scanComplete = $false\r\n                }\r\n                else {\r\n                    Invoke-DirectoryScan $fullPathTrimmed $recurse\r\n                }\r\n            }\r\n        }\r\n    }\r\n\r\n    # ------------------------------------------------------------------------\r\n    # Final result.\r\n    # ------------------------------------------------------------------------\r\n\r\n    $pass = (\r\n        $numberFail -eq 0 -and\r\n        $scanComplete -and\r\n        $invalidPaths.Count -eq 0\r\n    )\r\n\r\n    $result = [ordered]@{\r\n        Pass          = [bool]$pass\r\n        IISIdentity   = $iisIdentity\r\n        NumberFail    = [int]$numberFail\r\n        FailedPaths   = @($failedPaths)\r\n        SiteRoot      = $siteRoot\r\n        NumberChecked = [int]$numberChecked\r\n        ScanComplete  = [bool]$scanComplete\r\n        PathsScanned  = @($pathsScanned)\r\n        MissingPaths  = @($missingPaths)\r\n        InvalidPaths  = @($invalidPaths)\r\n    }\r\n}\r\ncatch {\r\n    # A fatal diagnostic failure must never result in Pass=true.\r\n\r\n    if ($numberFail -eq 0) {\r\n        $numberFail = 1\r\n    }\r\n\r\n    $result = [ordered]@{\r\n        Pass          = $false\r\n        IISIdentity   = $iisIdentity\r\n        NumberFail    = [int]$numberFail\r\n        FailedPaths   = @($failedPaths)\r\n        SiteRoot      = $siteRoot\r\n        NumberChecked = [int]$numberChecked\r\n        ScanComplete  = $false\r\n        PathsScanned  = @($pathsScanned)\r\n        MissingPaths  = @($missingPaths)\r\n        InvalidPaths  = @($invalidPaths)\r\n        Error         = $_.Exception.Message\r\n    }\r\n}\r\nfinally {\r\n    if ($null -ne $tester) {\r\n        $tester.Dispose()\r\n    }\r\n}\r\n\r\n# IMPORTANT:\r\n# RunPowerShellScript should receive exactly one object on the success stream.\r\n$result | ConvertTo-Json -Depth 5 -Compress | Write-Output",
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          },
+          {
+            "Id": 8697,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1749,
+            "Name": "OutputTokenName",
+            "Value": "result",
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          }
+        ],
+        "Parameters": {},
+        "Metadata": {},
+        "HasActionParameters": false
+      },
+      {
+        "Id": 1750,
+        "GlobalId": "00000000-0000-0000-0000-000000000000",
+        "Description": "Parse JSON Into Tokens",
+        "ActionErrorMessage": null,
+        "ActionStackId": 2434,
+        "ActionType": "ParseJsonIntoTokens",
+        "Condition": null,
+        "IsDeleted": false,
+        "IsDisabled": false,
+        "OrderIndex": 2,
+        "DiagramUID": "Activity_1qa96z1",
+        "ActionParameters": [
+          {
+            "Id": 8698,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1750,
+            "Name": "JsonString",
+            "Value": "[result]",
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          },
+          {
+            "Id": 8699,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1750,
+            "Name": "BaseTokenName",
+            "Value": "properties",
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          }
+        ],
+        "Parameters": {},
+        "Metadata": {},
+        "HasActionParameters": false
+      },
+      {
+        "Id": 1751,
+        "GlobalId": "00000000-0000-0000-0000-000000000000",
+        "Description": "Context to JSON Object",
+        "ActionErrorMessage": null,
+        "ActionStackId": 2434,
+        "ActionType": "ContextToJSONObject",
+        "Condition": null,
+        "IsDeleted": false,
+        "IsDisabled": false,
+        "OrderIndex": 3,
+        "DiagramUID": "Activity_0tc3049",
+        "ActionParameters": [
+          {
+            "Id": 8700,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1751,
+            "Name": "StoreResultName",
+            "Value": "AlertsJson",
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          },
+          {
+            "Id": 8701,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1751,
+            "Name": "IncludePrefixes",
+            "Value": null,
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          },
+          {
+            "Id": 8702,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1751,
+            "Name": "ExcludePrefixes",
+            "Value": "result\n_\n$\nQueryString",
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          },
+          {
+            "Id": 8703,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1751,
+            "Name": "NestedObject",
+            "Value": true,
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          }
+        ],
+        "Parameters": {},
+        "Metadata": {},
+        "HasActionParameters": false
+      },
+      {
+        "Id": 1752,
+        "GlobalId": "00000000-0000-0000-0000-000000000000",
+        "Description": "If pass, return empty set",
+        "ActionErrorMessage": null,
+        "ActionStackId": 2434,
+        "ActionType": "ApplyTokens",
+        "Condition": "[properties:Pass]",
+        "IsDeleted": false,
+        "IsDisabled": false,
+        "OrderIndex": 4,
+        "DiagramUID": "Activity_1stra4n",
+        "ActionParameters": [
+          {
+            "Id": 8704,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1752,
+            "Name": "TokenizeTokenNames",
+            "Value": null,
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          },
+          {
+            "Id": 8705,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1752,
+            "Name": "RecursionCount",
+            "Value": "1",
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          },
+          {
+            "Id": 8706,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1752,
+            "Name": "Tokens",
+            "Value": [
+              {
+                "name": "AlertsJson",
+                "value": ""
+              }
+            ],
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          }
+        ],
+        "Parameters": {},
+        "Metadata": {},
+        "HasActionParameters": false
+      }
+    ],
+    "IsInvalid": false
+  },
+  "ActionStackId": 0,
+  "CreatedBy": -1,
+  "CreatedOn": "2026-09-23T14:48:32.4480305+03:00",
+  "LastModifiedBy": -1,
+  "LastModifiedOn": "2026-10-06T13:06:34.4445431+03:00",
+  "DiagramXML": null,
+  "IsCorrupted": false,
+  "NamespaceUid": "7c267b0c-9d16-4d75-a1b6-11276424627e"
+}

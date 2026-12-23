@@ -1,0 +1,561 @@
+{
+  "Settings": {
+    "LogoPath": "Static/logo.png",
+    "AppDefinitionPath": "Static/app.json"
+  },
+  "Pages": [
+    {
+      "GlobalId": "72fe79ec-e491-4c0a-876f-642df0c57705",
+      "TabPath": "//Home",
+      "ContentPath": "Pages/Home/tab.xml"
+    },
+    {
+      "GlobalId": "a144fc77-5df8-43dc-b449-b498f98d7949",
+      "TabPath": "//SearchResults",
+      "ContentPath": "Pages/SearchResults/tab.xml"
+    },
+    {
+      "GlobalId": "a7808d87-3b54-4f91-9a5b-615f7eae5e1e",
+      "TabPath": "//404ErrorPage",
+      "ContentPath": "Pages/404ErrorPage/tab.xml"
+    },
+    {
+      "GlobalId": "5fdb6423-9c27-481a-ae0e-078bc4792c5b",
+      "TabPath": "//UserProfile",
+      "ContentPath": "Pages/UserProfile/tab.xml"
+    },
+    {
+      "GlobalId": "b6e07570-1acc-4323-b69a-d5f1a0c575b6",
+      "TabPath": "//paa-login",
+      "ContentPath": "Pages/paa-login/tab.xml"
+    },
+    {
+      "GlobalId": "bae9ae35-e498-4bde-80c3-7dc5a664ba4b",
+      "TabPath": "//reset-password",
+      "ContentPath": "Pages/reset-password/tab.xml"
+    },
+    {
+      "GlobalId": "5fbbaad1-716a-4614-bf17-960b1ba0e33c",
+      "TabPath": "//forgot-password",
+      "ContentPath": "Pages/forgot-password/tab.xml"
+    },
+    {
+      "GlobalId": "1677843f-e0cc-4b25-953a-58df39515a21",
+      "TabPath": "//registration",
+      "ContentPath": "Pages/registration/tab.xml"
+    }
+  ],
+  "Modules": [
+    {
+      "GlobalId": "79f0097c-68b7-4fda-90f1-eb8cda43edc9",
+      "ParentPageId": "72fe79ec-e491-4c0a-876f-642df0c57705",
+      "ModuleTitle": "Getting Started with Plant an App",
+      "FriendlyName": "avt.Action Form",
+      "PaneName": "ContentPane",
+      "Order": 1,
+      "ContentPath": "Pages/Home/Getting Started with Plant an App.xml"
+    },
+    {
+      "GlobalId": "0865d6e1-5985-4439-9b75-d8d92e9ac517",
+      "ParentPageId": "a144fc77-5df8-43dc-b449-b498f98d7949",
+      "ModuleTitle": "Header",
+      "FriendlyName": "Text/HTML",
+      "PaneName": "ContentPane",
+      "Order": 1,
+      "ContentPath": "Pages/SearchResults/Header.xml"
+    },
+    {
+      "GlobalId": "05f59dfb-4aaa-47d5-bd42-2530b9bc1c6c",
+      "ParentPageId": "a144fc77-5df8-43dc-b449-b498f98d7949",
+      "ModuleTitle": "avt.SearchBoost.Results",
+      "FriendlyName": "avt.SearchBoost.Results",
+      "PaneName": "ContentPane",
+      "Order": 3,
+      "ContentPath": "Pages/SearchResults/Untitled avt.SearchBoost.Results 3 in ContentPane.xml"
+    },
+    {
+      "GlobalId": "62c49953-c025-4202-a422-fcda2b2e386d",
+      "ParentPageId": "a7808d87-3b54-4f91-9a5b-615f7eae5e1e",
+      "ModuleTitle": "Page cannot be found",
+      "FriendlyName": "Text/HTML",
+      "PaneName": "ContentPane",
+      "Order": 1,
+      "ContentPath": "Pages/404ErrorPage/Page cannot be found.xml"
+    },
+    {
+      "GlobalId": "60872c19-eb2c-409e-accd-5734bae0389b",
+      "ParentPageId": "5fdb6423-9c27-481a-ae0e-078bc4792c5b",
+      "ModuleTitle": "My Profile",
+      "FriendlyName": "avt.Action Form",
+      "PaneName": "ContentPane",
+      "Order": 1,
+      "ContentPath": "Pages/UserProfile/My Profile.xml"
+    },
+    {
+      "GlobalId": "d581a27e-5e9a-41f1-ad21-9971699a0370",
+      "ParentPageId": "b6e07570-1acc-4323-b69a-d5f1a0c575b6",
+      "ModuleTitle": "Login Form",
+      "FriendlyName": "avt.Action Form",
+      "PaneName": "ContentPaneCenter",
+      "Order": 1,
+      "ContentPath": "Pages/paa-login/Login Form.xml"
+    },
+    {
+      "GlobalId": "b6f791fa-5e25-4878-bafa-e8b746ae0a69",
+      "ParentPageId": "b6e07570-1acc-4323-b69a-d5f1a0c575b6",
+      "ModuleTitle": "Account Login",
+      "FriendlyName": "Account Login",
+      "PaneName": "DnnHiddenLogin",
+      "Order": 1,
+      "ContentPath": "Pages/paa-login/Untitled Account Login 1 in DnnHiddenLogin.xml"
+    },
+    {
+      "GlobalId": "2f99f303-2841-4c47-ab66-4e31b8d6cfc2",
+      "ParentPageId": "bae9ae35-e498-4bde-80c3-7dc5a664ba4b",
+      "ModuleTitle": "Reset Password",
+      "FriendlyName": "avt.Action Form",
+      "PaneName": "ContentPaneCenter",
+      "Order": 1,
+      "ContentPath": "Pages/reset-password/Reset Password.xml"
+    },
+    {
+      "GlobalId": "e74ab17e-04d6-4bc5-860c-3964e32b6495",
+      "ParentPageId": "5fbbaad1-716a-4614-bf17-960b1ba0e33c",
+      "ModuleTitle": "Forgot Password",
+      "FriendlyName": "avt.Action Form",
+      "PaneName": "ContentPaneCenter",
+      "Order": 1,
+      "ContentPath": "Pages/forgot-password/Forgot Password.xml"
+    },
+    {
+      "GlobalId": "edfcec06-8fe4-42bc-9c17-70743c38cdfc",
+      "ParentPageId": "1677843f-e0cc-4b25-953a-58df39515a21",
+      "ModuleTitle": "Register Form",
+      "FriendlyName": "avt.Action Form",
+      "PaneName": "ContentPane",
+      "Order": 1,
+      "ContentPath": "Pages/registration/Register Form.xml"
+    }
+  ],
+  "TokenNamespaces": [
+    {
+      "GlobalId": "56dd3818-5f14-4c11-99cf-16dcd3c70bca",
+      "Name": "PAASysAutomation"
+    },
+    {
+      "GlobalId": "9cb33372-117e-4559-a5c5-2964c5bb97e0",
+      "Name": "PAASysDocuments"
+    },
+    {
+      "GlobalId": "20679065-bb16-4d6c-9c68-2c45185d30a6",
+      "Name": "PAASysUpdates"
+    },
+    {
+      "GlobalId": "600b8570-87d7-4a6e-b764-345c7da4fe60",
+      "Name": "PAASysUserGuide"
+    }
+  ],
+  "Tokens": [
+    {
+      "GlobalId": "f5dfe3d1-96a5-42a2-a58b-2c2975b28912",
+      "NamespaceGlobalId": "56dd3818-5f14-4c11-99cf-16dcd3c70bca",
+      "DefinitionPath": "Tokens/PAASysAutomation/JobStatusLabel.json",
+      "SourcePath": "Tokens/PAASysAutomation/JobStatusLabel.cshtml"
+    },
+    {
+      "GlobalId": "3cc2b464-10f8-424f-905c-8a20bdd30685",
+      "NamespaceGlobalId": "9cb33372-117e-4559-a5c5-2964c5bb97e0",
+      "DefinitionPath": "Tokens/PAASysDocuments/ConvertBtoMB.json",
+      "SourcePath": "Tokens/PAASysDocuments/ConvertBtoMB.cshtml"
+    },
+    {
+      "GlobalId": "7262c6af-4c52-4f2f-9ffb-5f735b032226",
+      "NamespaceGlobalId": "9cb33372-117e-4559-a5c5-2964c5bb97e0",
+      "DefinitionPath": "Tokens/PAASysDocuments/FolderFileListingLink.json",
+      "SourcePath": "Tokens/PAASysDocuments/FolderFileListingLink.cshtml"
+    },
+    {
+      "GlobalId": "56d1163e-30de-45d3-a376-c9fcf2e632f9",
+      "NamespaceGlobalId": "9cb33372-117e-4559-a5c5-2964c5bb97e0",
+      "DefinitionPath": "Tokens/PAASysDocuments/PortalRootFolderId.json"
+    },
+    {
+      "GlobalId": "45488827-3312-445e-a199-58fdfed2f22c",
+      "NamespaceGlobalId": "9cb33372-117e-4559-a5c5-2964c5bb97e0",
+      "DefinitionPath": "Tokens/PAASysDocuments/RenderIcon.json",
+      "SourcePath": "Tokens/PAASysDocuments/RenderIcon.cshtml"
+    },
+    {
+      "GlobalId": "cb838c04-8152-466d-b09d-0ece33839b5d",
+      "NamespaceGlobalId": "9cb33372-117e-4559-a5c5-2964c5bb97e0",
+      "DefinitionPath": "Tokens/PAASysDocuments/MoveFile.json",
+      "SourcePath": "Tokens/PAASysDocuments/MoveFile.cshtml"
+    },
+    {
+      "GlobalId": "bf73cdf4-f563-4670-a5e9-1251e964a91b",
+      "NamespaceGlobalId": "20679065-bb16-4d6c-9c68-2c45185d30a6",
+      "DefinitionPath": "Tokens/PAASysUpdates/ActualModuleVersion.json"
+    },
+    {
+      "GlobalId": "ce932470-71e7-43ab-871f-171d22986930",
+      "NamespaceGlobalId": "20679065-bb16-4d6c-9c68-2c45185d30a6",
+      "DefinitionPath": "Tokens/PAASysUpdates/AppBuilderVersion.json"
+    },
+    {
+      "GlobalId": "73694d11-f06e-423f-bd97-43ba49369c43",
+      "NamespaceGlobalId": "20679065-bb16-4d6c-9c68-2c45185d30a6",
+      "DefinitionPath": "Tokens/PAASysUpdates/AppInstallChecker.json",
+      "SourcePath": "Tokens/PAASysUpdates/AppInstallChecker.cshtml"
+    },
+    {
+      "GlobalId": "4466d5a8-cb2b-4bc9-8dc8-ed903fab2fa2",
+      "NamespaceGlobalId": "20679065-bb16-4d6c-9c68-2c45185d30a6",
+      "DefinitionPath": "Tokens/PAASysUpdates/ChangeLogRed.json",
+      "SourcePath": "Tokens/PAASysUpdates/ChangeLogRed.cshtml"
+    },
+    {
+      "GlobalId": "475d9330-e047-4467-b7c6-1f9a91b8fd7e",
+      "NamespaceGlobalId": "20679065-bb16-4d6c-9c68-2c45185d30a6",
+      "DefinitionPath": "Tokens/PAASysUpdates/CheckIfAppIsDev.json"
+    },
+    {
+      "GlobalId": "dd0f3726-30c8-4af3-bfe2-c174d504f55a",
+      "NamespaceGlobalId": "20679065-bb16-4d6c-9c68-2c45185d30a6",
+      "DefinitionPath": "Tokens/PAASysUpdates/CurrentDNNVersion.json"
+    },
+    {
+      "GlobalId": "6daf239e-1956-4df8-a1c1-0fa7d29831b7",
+      "NamespaceGlobalId": "20679065-bb16-4d6c-9c68-2c45185d30a6",
+      "DefinitionPath": "Tokens/PAASysUpdates/GetHotfixHighestState.json"
+    },
+    {
+      "GlobalId": "e680fa06-15cb-47c0-9667-9e9257b0efc9",
+      "NamespaceGlobalId": "20679065-bb16-4d6c-9c68-2c45185d30a6",
+      "DefinitionPath": "Tokens/PAASysUpdates/GetLastCheckedDate.json"
+    },
+    {
+      "GlobalId": "d4bdc1ce-b4da-4b0f-a5de-2d386d64d878",
+      "NamespaceGlobalId": "20679065-bb16-4d6c-9c68-2c45185d30a6",
+      "DefinitionPath": "Tokens/PAASysUpdates/GetMajorUpdate.json"
+    },
+    {
+      "GlobalId": "21e498b6-5ce6-4456-8035-51cf531be2e2",
+      "NamespaceGlobalId": "20679065-bb16-4d6c-9c68-2c45185d30a6",
+      "DefinitionPath": "Tokens/PAASysUpdates/GetMIDbyModuleName.json"
+    },
+    {
+      "GlobalId": "bba7891c-1bfe-46a7-a919-728af795dbb9",
+      "NamespaceGlobalId": "20679065-bb16-4d6c-9c68-2c45185d30a6",
+      "DefinitionPath": "Tokens/PAASysUpdates/GetNextMajorVersion.json"
+    },
+    {
+      "GlobalId": "8d0b3710-2b66-4c1d-b616-177275cb4e81",
+      "NamespaceGlobalId": "20679065-bb16-4d6c-9c68-2c45185d30a6",
+      "DefinitionPath": "Tokens/PAASysUpdates/GetUpdatesWFGUID.json"
+    },
+    {
+      "GlobalId": "3a9acbe7-1500-49fd-b7e2-efbfbdb4168a",
+      "NamespaceGlobalId": "20679065-bb16-4d6c-9c68-2c45185d30a6",
+      "DefinitionPath": "Tokens/PAASysUpdates/HotfixCount.json"
+    },
+    {
+      "GlobalId": "6c8e4498-fc04-41ec-bc25-89558d646cb7",
+      "NamespaceGlobalId": "20679065-bb16-4d6c-9c68-2c45185d30a6",
+      "DefinitionPath": "Tokens/PAASysUpdates/HotfixesBanner.json",
+      "SourcePath": "Tokens/PAASysUpdates/HotfixesBanner.cshtml"
+    },
+    {
+      "GlobalId": "3d664eb9-8e41-4105-86d0-9e4dfc2babee",
+      "NamespaceGlobalId": "20679065-bb16-4d6c-9c68-2c45185d30a6",
+      "DefinitionPath": "Tokens/PAASysUpdates/HotfixesBannerToggle.json"
+    },
+    {
+      "GlobalId": "f75a5a10-c3c2-4374-99ac-4c227c32aca1",
+      "NamespaceGlobalId": "20679065-bb16-4d6c-9c68-2c45185d30a6",
+      "DefinitionPath": "Tokens/PAASysUpdates/LastVersionReleased.json"
+    },
+    {
+      "GlobalId": "c87aa991-f8dc-4cdd-9cd9-abd335a2abf8",
+      "NamespaceGlobalId": "20679065-bb16-4d6c-9c68-2c45185d30a6",
+      "DefinitionPath": "Tokens/PAASysUpdates/NextDNNVersion.json"
+    },
+    {
+      "GlobalId": "54a9a5b9-9cfb-4776-8931-94f96cbc82dc",
+      "NamespaceGlobalId": "20679065-bb16-4d6c-9c68-2c45185d30a6",
+      "DefinitionPath": "Tokens/PAASysUpdates/ReleaseVersion.json",
+      "SourcePath": "Tokens/PAASysUpdates/ReleaseVersion.cshtml"
+    },
+    {
+      "GlobalId": "e8b07ee5-f7b1-4317-959c-51ddf7cc651e",
+      "NamespaceGlobalId": "20679065-bb16-4d6c-9c68-2c45185d30a6",
+      "DefinitionPath": "Tokens/PAASysUpdates/VersionCompare.json",
+      "SourcePath": "Tokens/PAASysUpdates/VersionCompare.cshtml"
+    },
+    {
+      "GlobalId": "37c1313b-e36b-4b0c-8500-f594a1ccbd20",
+      "NamespaceGlobalId": "20679065-bb16-4d6c-9c68-2c45185d30a6",
+      "DefinitionPath": "Tokens/PAASysUpdates/VersionConvert.json",
+      "SourcePath": "Tokens/PAASysUpdates/VersionConvert.cshtml"
+    },
+    {
+      "GlobalId": "f1fc6758-3aef-4210-932a-03c29a3ab5d4",
+      "NamespaceGlobalId": "20679065-bb16-4d6c-9c68-2c45185d30a6",
+      "DefinitionPath": "Tokens/PAASysUpdates/CurrentEnvId.json"
+    },
+    {
+      "GlobalId": "2a045e8a-cc7d-4378-8d88-01c5d9988375",
+      "NamespaceGlobalId": "20679065-bb16-4d6c-9c68-2c45185d30a6",
+      "DefinitionPath": "Tokens/PAASysUpdates/FormatVersion.json"
+    },
+    {
+      "GlobalId": "17e3273e-aaab-4c1f-a620-6ef1f09ae69b",
+      "NamespaceGlobalId": "600b8570-87d7-4a6e-b764-345c7da4fe60",
+      "DefinitionPath": "Tokens/PAASysUserGuide/GetNextEntityName.json"
+    },
+    {
+      "GlobalId": "aaf09d85-cacf-4390-8bcf-85777156b9b2",
+      "NamespaceGlobalId": "600b8570-87d7-4a6e-b764-345c7da4fe60",
+      "DefinitionPath": "Tokens/PAASysUserGuide/GetConfigurationPath.json",
+      "SourcePath": "Tokens/PAASysUserGuide/GetConfigurationPath.cshtml"
+    }
+  ],
+  "Namespaces": [],
+  "BuiltInEntities": [
+    {
+      "BuiltInEntityType": "Users",
+      "ContentPath": "Entities/System/Users.json"
+    },
+    {
+      "BuiltInEntityType": "Roles",
+      "ContentPath": "Entities/System/Roles.json"
+    },
+    {
+      "BuiltInEntityType": "Documents",
+      "ContentPath": "Entities/System/Documents.json"
+    },
+    {
+      "BuiltInEntityType": "Images",
+      "ContentPath": "Entities/System/Images.json"
+    }
+  ],
+  "Entities": [],
+  "ApiMethods": [],
+  "Roles": [],
+  "SchedulerJobs": [],
+  "Connectors": [
+    {
+      "GlobalId": "20b87e24-4486-440e-89bb-2eb071391905",
+      "ContentPath": "Connectors/Built-in Database.json"
+    },
+    {
+      "GlobalId": "5fd475ed-d806-4c1d-8b85-5fccbff74f11",
+      "ContentPath": "Connectors/Default SMTP.json"
+    }
+  ],
+  "Workflows": [
+    {
+      "GlobalId": "62b8f2a0-67cc-49c4-9b44-1cb18ae323a4",
+      "NamespaceGlobalId": "b67f4255-0622-4e37-8c33-487bdd68bda6",
+      "DefinitionPath": "Workflows/System/PaaSysAlerts - Create or Update Alerts/workflow.json",
+      "DiagramPath": "Workflows/System/PaaSysAlerts - Create or Update Alerts/diagram.xml"
+    },
+    {
+      "GlobalId": "5fec94ac-0614-49f8-8db0-72f967ff2888",
+      "NamespaceGlobalId": "b67f4255-0622-4e37-8c33-487bdd68bda6",
+      "DefinitionPath": "Workflows/System/PaaSysHealthCheck - Actions Not Migrated/workflow.json",
+      "DiagramPath": "Workflows/System/PaaSysHealthCheck - Actions Not Migrated/diagram.xml"
+    },
+    {
+      "GlobalId": "727a4836-cff0-4732-87e5-150aba375828",
+      "NamespaceGlobalId": "b67f4255-0622-4e37-8c33-487bdd68bda6",
+      "DefinitionPath": "Workflows/System/PaaSysHealthCheck - Bootstrap3 Entity PageUiLibrary/workflow.json",
+      "DiagramPath": "Workflows/System/PaaSysHealthCheck - Bootstrap3 Entity PageUiLibrary/diagram.xml"
+    },
+    {
+      "GlobalId": "897b24ed-a406-48da-9d04-0343aed29420",
+      "NamespaceGlobalId": "b67f4255-0622-4e37-8c33-487bdd68bda6",
+      "DefinitionPath": "Workflows/System/PaaSysHealthCheck - Bootstrap3 Forms/workflow.json",
+      "DiagramPath": "Workflows/System/PaaSysHealthCheck - Bootstrap3 Forms/diagram.xml"
+    },
+    {
+      "GlobalId": "4a01bcfa-19de-48f7-9580-b973f8f48f89",
+      "NamespaceGlobalId": "b67f4255-0622-4e37-8c33-487bdd68bda6",
+      "DefinitionPath": "Workflows/System/PaaSysHealthCheck - Bootstrap3 Grids/workflow.json",
+      "DiagramPath": "Workflows/System/PaaSysHealthCheck - Bootstrap3 Grids/diagram.xml"
+    },
+    {
+      "GlobalId": "7d319df4-7397-47d5-b960-966c74493022",
+      "NamespaceGlobalId": "b67f4255-0622-4e37-8c33-487bdd68bda6",
+      "DefinitionPath": "Workflows/System/PaaSysHealthCheck - Bootstrap3 NavXP/workflow.json",
+      "DiagramPath": "Workflows/System/PaaSysHealthCheck - Bootstrap3 NavXP/diagram.xml"
+    },
+    {
+      "GlobalId": "e9f92e30-1054-4e91-a791-4a7a1d425f46",
+      "NamespaceGlobalId": "b67f4255-0622-4e37-8c33-487bdd68bda6",
+      "DefinitionPath": "Workflows/System/PaaSysHealthCheck - Bootstrap3 PageBuilder Containers/workflow.json",
+      "DiagramPath": "Workflows/System/PaaSysHealthCheck - Bootstrap3 PageBuilder Containers/diagram.xml"
+    },
+    {
+      "GlobalId": "b6d57ac2-0a5d-4723-86c2-a5fc9988693a",
+      "NamespaceGlobalId": "b67f4255-0622-4e37-8c33-487bdd68bda6",
+      "DefinitionPath": "Workflows/System/PaaSysHealthCheck - Bootstrap3 Search/workflow.json",
+      "DiagramPath": "Workflows/System/PaaSysHealthCheck - Bootstrap3 Search/diagram.xml"
+    },
+    {
+      "GlobalId": "b760a85d-41d0-4b00-813d-36b7e42e438a",
+      "NamespaceGlobalId": "b67f4255-0622-4e37-8c33-487bdd68bda6",
+      "DefinitionPath": "Workflows/System/PaaSysHealthCheck - Bootstrap3 Tabs/workflow.json",
+      "DiagramPath": "Workflows/System/PaaSysHealthCheck - Bootstrap3 Tabs/diagram.xml"
+    },
+    {
+      "GlobalId": "3bce10b4-bf1b-4adf-b12e-07257f581303",
+      "NamespaceGlobalId": "b67f4255-0622-4e37-8c33-487bdd68bda6",
+      "DefinitionPath": "Workflows/System/PaaSysHealthCheck - Execute API Obsolete Action/workflow.json",
+      "DiagramPath": "Workflows/System/PaaSysHealthCheck - Execute API Obsolete Action/diagram.xml"
+    },
+    {
+      "GlobalId": "3fbf3cf5-c051-45ee-a410-9b395333a5d6",
+      "NamespaceGlobalId": "b67f4255-0622-4e37-8c33-487bdd68bda6",
+      "DefinitionPath": "Workflows/System/PaaSysHealthCheck - Execute API Obsolete DataSource Form/workflow.json",
+      "DiagramPath": "Workflows/System/PaaSysHealthCheck - Execute API Obsolete DataSource Form/diagram.xml"
+    },
+    {
+      "GlobalId": "e6adc3b6-e35a-48e0-83e0-3a374779a3c4",
+      "NamespaceGlobalId": "b67f4255-0622-4e37-8c33-487bdd68bda6",
+      "DefinitionPath": "Workflows/System/PaaSysHealthCheck - Execute API Obsolete DataSource Grid/workflow.json",
+      "DiagramPath": "Workflows/System/PaaSysHealthCheck - Execute API Obsolete DataSource Grid/diagram.xml"
+    },
+    {
+      "GlobalId": "998eec15-a83b-462d-9d55-d803b878482d",
+      "NamespaceGlobalId": "b67f4255-0622-4e37-8c33-487bdd68bda6",
+      "DefinitionPath": "Workflows/System/PaaSysHealthCheck - FireTriggers Queue Size/workflow.json",
+      "DiagramPath": "Workflows/System/PaaSysHealthCheck - FireTriggers Queue Size/diagram.xml"
+    },
+    {
+      "GlobalId": "b07df70b-cf87-44b3-aa96-c9dc58388ff1",
+      "NamespaceGlobalId": "b67f4255-0622-4e37-8c33-487bdd68bda6",
+      "DefinitionPath": "Workflows/System/PaaSysHealthCheck - IIS Full Control/workflow.json",
+      "DiagramPath": "Workflows/System/PaaSysHealthCheck - IIS Full Control/diagram.xml"
+    },
+    {
+      "GlobalId": "db085099-815e-4855-9a89-56ef616e9fcf",
+      "NamespaceGlobalId": "b67f4255-0622-4e37-8c33-487bdd68bda6",
+      "DefinitionPath": "Workflows/System/PaaSysHealthCheck - Ready to Upgrade to Next Version/workflow.json",
+      "DiagramPath": "Workflows/System/PaaSysHealthCheck - Ready to Upgrade to Next Version/diagram.xml"
+    },
+    {
+      "GlobalId": "64fec375-2785-4922-9f85-d33d43e2dc03",
+      "NamespaceGlobalId": "b67f4255-0622-4e37-8c33-487bdd68bda6",
+      "DefinitionPath": "Workflows/System/PaaSysHealthCheck - Portal Aliases are Valid/workflow.json",
+      "DiagramPath": "Workflows/System/PaaSysHealthCheck - Portal Aliases are Valid/diagram.xml"
+    },
+    {
+      "GlobalId": "30395139-40fc-40aa-bb61-54529066820b",
+      "NamespaceGlobalId": "b67f4255-0622-4e37-8c33-487bdd68bda6",
+      "DefinitionPath": "Workflows/System/PaaSysHealthCheck - SharpScheduler_History Growth/workflow.json",
+      "DiagramPath": "Workflows/System/PaaSysHealthCheck - SharpScheduler_History Growth/diagram.xml"
+    },
+    {
+      "GlobalId": "b27eb300-6a05-5bae-8624-7e6fbe3bd730",
+      "NamespaceGlobalId": "b67f4255-0622-4e37-8c33-487bdd68bda6",
+      "DefinitionPath": "Workflows/System/PaaSysHealthCheck - SQL Blocking/workflow.json",
+      "DiagramPath": "Workflows/System/PaaSysHealthCheck - SQL Blocking/diagram.xml"
+    },
+    {
+      "GlobalId": "2a5fda3b-b733-4ae4-99cd-410eabe87e3a",
+      "NamespaceGlobalId": "b67f4255-0622-4e37-8c33-487bdd68bda6",
+      "DefinitionPath": "Workflows/System/PaaSysHealthCheck - SQL Compatibility Level is Valid/workflow.json",
+      "DiagramPath": "Workflows/System/PaaSysHealthCheck - SQL Compatibility Level is Valid/diagram.xml"
+    },
+    {
+      "GlobalId": "3e4980ef-6200-5507-9fc7-d5e314b1c73d",
+      "NamespaceGlobalId": "b67f4255-0622-4e37-8c33-487bdd68bda6",
+      "DefinitionPath": "Workflows/System/PaaSysHealthCheck - SQL CPU/workflow.json",
+      "DiagramPath": "Workflows/System/PaaSysHealthCheck - SQL CPU/diagram.xml"
+    },
+    {
+      "GlobalId": "abf3d41e-255b-59ba-8aa5-bdee06eb0e71",
+      "NamespaceGlobalId": "b67f4255-0622-4e37-8c33-487bdd68bda6",
+      "DefinitionPath": "Workflows/System/PaaSysHealthCheck - SQL Database Size/workflow.json",
+      "DiagramPath": "Workflows/System/PaaSysHealthCheck - SQL Database Size/diagram.xml"
+    },
+    {
+      "GlobalId": "dab4cfd5-020c-5517-aab9-5a66537bbc64",
+      "NamespaceGlobalId": "b67f4255-0622-4e37-8c33-487bdd68bda6",
+      "DefinitionPath": "Workflows/System/PaaSysHealthCheck - SQL Deadlocks/workflow.json",
+      "DiagramPath": "Workflows/System/PaaSysHealthCheck - SQL Deadlocks/diagram.xml"
+    },
+    {
+      "GlobalId": "2f395313-b0f7-597a-a006-7b5b583fa253",
+      "NamespaceGlobalId": "b67f4255-0622-4e37-8c33-487bdd68bda6",
+      "DefinitionPath": "Workflows/System/PaaSysHealthCheck - SQL Disk Space/workflow.json",
+      "DiagramPath": "Workflows/System/PaaSysHealthCheck - SQL Disk Space/diagram.xml"
+    },
+    {
+      "GlobalId": "226f4726-e9ff-5471-91ee-e416abceb332",
+      "NamespaceGlobalId": "b67f4255-0622-4e37-8c33-487bdd68bda6",
+      "DefinitionPath": "Workflows/System/PaaSysHealthCheck - SQL Server Checks Gate/workflow.json",
+      "DiagramPath": "Workflows/System/PaaSysHealthCheck - SQL Server Checks Gate/diagram.xml"
+    },
+    {
+      "GlobalId": "b38bdbda-8a4b-581e-885c-5077f1fab036",
+      "NamespaceGlobalId": "b67f4255-0622-4e37-8c33-487bdd68bda6",
+      "DefinitionPath": "Workflows/System/PaaSysHealthCheck - SQL Server Health Check Access/workflow.json",
+      "DiagramPath": "Workflows/System/PaaSysHealthCheck - SQL Server Health Check Access/diagram.xml"
+    },
+    {
+      "GlobalId": "0d36aba8-b45c-5624-aa27-8b33f0d1858f",
+      "NamespaceGlobalId": "b67f4255-0622-4e37-8c33-487bdd68bda6",
+      "DefinitionPath": "Workflows/System/PaaSysHealthCheck - SQL Transaction Log Size/workflow.json",
+      "DiagramPath": "Workflows/System/PaaSysHealthCheck - SQL Transaction Log Size/diagram.xml"
+    },
+    {
+      "GlobalId": "28eb6565-e488-463f-85b9-e942d9486d6d",
+      "NamespaceGlobalId": "b67f4255-0622-4e37-8c33-487bdd68bda6",
+      "DefinitionPath": "Workflows/System/PaaSysHealthCheck - SQL User has necessary rights/workflow.json",
+      "DiagramPath": "Workflows/System/PaaSysHealthCheck - SQL User has necessary rights/diagram.xml"
+    },
+    {
+      "GlobalId": "069d5d08-e3b7-43da-87ae-92214d7377e8",
+      "NamespaceGlobalId": "b67f4255-0622-4e37-8c33-487bdd68bda6",
+      "DefinitionPath": "Workflows/System/PaaSysAlerts - Run Alert/workflow.json",
+      "DiagramPath": "Workflows/System/PaaSysAlerts - Run Alert/diagram.xml"
+    },
+    {
+      "GlobalId": "aa60ba3d-03da-4d3a-b4ae-3d8328642a23",
+      "NamespaceGlobalId": "b67f4255-0622-4e37-8c33-487bdd68bda6",
+      "DefinitionPath": "Workflows/System/Check If App Is Dev/workflow.json",
+      "DiagramPath": "Workflows/System/Check If App Is Dev/diagram.xml"
+    },
+    {
+      "GlobalId": "1f497b52-dcd0-4450-bc0b-54a5ffc46eef",
+      "NamespaceGlobalId": "b67f4255-0622-4e37-8c33-487bdd68bda6",
+      "DefinitionPath": "Workflows/System/Format Version/workflow.json",
+      "DiagramPath": "Workflows/System/Format Version/diagram.xml"
+    },
+    {
+      "GlobalId": "a19e4122-fe9f-46c6-8670-419b3f0eec92",
+      "NamespaceGlobalId": "b67f4255-0622-4e37-8c33-487bdd68bda6",
+      "DefinitionPath": "Workflows/System/Last Version Released/workflow.json",
+      "DiagramPath": "Workflows/System/Last Version Released/diagram.xml"
+    },
+    {
+      "GlobalId": "638eecc4-551a-4d81-8f2d-a289a98c3b32",
+      "NamespaceGlobalId": "b67f4255-0622-4e37-8c33-487bdd68bda6",
+      "DefinitionPath": "Workflows/System/Get Major Update/workflow.json",
+      "DiagramPath": "Workflows/System/Get Major Update/diagram.xml"
+    },
+    {
+      "GlobalId": "84650210-1219-4946-b846-a24c7ac7185f",
+      "NamespaceGlobalId": "b67f4255-0622-4e37-8c33-487bdd68bda6",
+      "DefinitionPath": "Workflows/System/Next DNN Version/workflow.json",
+      "DiagramPath": "Workflows/System/Next DNN Version/diagram.xml"
+    },
+    {
+      "GlobalId": "ef26cf67-5294-48b9-b1f3-66b050ee77aa",
+      "NamespaceGlobalId": "b67f4255-0622-4e37-8c33-487bdd68bda6",
+      "DefinitionPath": "Workflows/System/Get App Builder Updates/workflow.json",
+      "DiagramPath": "Workflows/System/Get App Builder Updates/diagram.xml"
+    }
+  ]
+}

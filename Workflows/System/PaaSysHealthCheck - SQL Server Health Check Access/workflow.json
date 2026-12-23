@@ -1,0 +1,344 @@
+{
+  "InputFields": [],
+  "OutputFields": [
+    {
+      "Id": 100,
+      "Name": "AlertsJson",
+      "DefaultValue": "[AlertsJson=[]]",
+      "Type": "Output",
+      "InputType": "Text",
+      "EntityVersionId": null,
+      "WorkflowId": 84,
+      "ContractFieldId": null,
+      "IsDeleted": false,
+      "Required": false,
+      "Description": null,
+      "OrderIndex": 0
+    }
+  ],
+  "Id": 84,
+  "GlobalId": "b38bdbda-8a4b-581e-885c-5077f1fab036",
+  "ContractId": null,
+  "ConfigGenerationGlobalId": "b38bdbda-8a4b-581e-885c-5077f1fab036",
+  "EnvironmentId": 1,
+  "Name": "PaaSysHealthCheck - SQL Server Health Check Access",
+  "Description": "System Workflow - HealthCheck SQL Server Health Check Access",
+  "IsDebug": false,
+  "IsSystem": true,
+  "ActionList": {
+    "Id": 2465,
+    "GlobalId": "3b5b6741-2565-4aa1-85d0-148682aeaffa",
+    "Actions": [
+      {
+        "Id": 1785,
+        "GlobalId": "00000000-0000-0000-0000-000000000000",
+        "Description": "Notes",
+        "ActionErrorMessage": null,
+        "ActionStackId": 2465,
+        "ActionType": "Notes",
+        "Condition": null,
+        "IsDeleted": false,
+        "IsDisabled": false,
+        "OrderIndex": 0,
+        "DiagramUID": "Activity_lr1g9vg",
+        "ActionParameters": [
+          {
+            "Id": 8917,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1785,
+            "Name": "Notes",
+            "Value": "<p>Raises one Warning when the SQL Server checks cannot run, using the result of the <strong>PaaSysHealthCheck - SQL Server Checks Gate</strong> workflow: the SQL login lacks the permission (with the GRANT instructions for this login), or the database is on Azure SQL Database (no GRANT instructions). Closes once the checks can run.</p>",
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          }
+        ],
+        "Parameters": {},
+        "Metadata": {},
+        "HasActionParameters": false
+      },
+      {
+        "Id": 1786,
+        "GlobalId": "00000000-0000-0000-0000-000000000000",
+        "Description": "Check whether the SQL Server checks can run",
+        "ActionErrorMessage": null,
+        "ActionStackId": 2465,
+        "ActionType": "ExecuteWorkflowGeneric",
+        "Condition": null,
+        "IsDeleted": false,
+        "IsDisabled": false,
+        "OrderIndex": 1,
+        "DiagramUID": "Activity_jya2esb",
+        "ActionParameters": [
+          {
+            "Id": 8918,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1786,
+            "Name": "ContractId",
+            "Value": null,
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          },
+          {
+            "Id": 8919,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1786,
+            "Name": "WorkflowGlobalId",
+            "Value": "226f4726-e9ff-5471-91ee-e416abceb332",
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": true,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          },
+          {
+            "Id": 8920,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1786,
+            "Name": "BaseOutputTokenName",
+            "Value": "Gate",
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          },
+          {
+            "Id": 8921,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1786,
+            "Name": "OnError",
+            "Value": {
+              "Id": 2466,
+              "GlobalId": "ae2ab54c-ba3d-4bc6-b6c9-77c0b9b07554",
+              "Actions": [],
+              "IsInvalid": false
+            },
+            "ActionStackId": 2466,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          },
+          {
+            "Id": 8922,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1786,
+            "Name": "ContinueOnError",
+            "Value": null,
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          },
+          {
+            "Id": 8923,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1786,
+            "Name": "WorkflowInputsList",
+            "Value": [],
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          }
+        ],
+        "Parameters": {},
+        "Metadata": {},
+        "HasActionParameters": false
+      },
+      {
+        "Id": 1787,
+        "GlobalId": "00000000-0000-0000-0000-000000000000",
+        "Description": "Run SQL Query",
+        "ActionErrorMessage": null,
+        "ActionStackId": 2465,
+        "ActionType": "RunSql",
+        "Condition": null,
+        "IsDeleted": false,
+        "IsDisabled": false,
+        "OrderIndex": 2,
+        "DiagramUID": "Activity_zsoa7dt",
+        "ActionParameters": [
+          {
+            "Id": 8924,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1787,
+            "Name": "ConnectionString",
+            "Value": null,
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          },
+          {
+            "Id": 8925,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1787,
+            "Name": "QueryTimeout",
+            "Value": null,
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          },
+          {
+            "Id": 8926,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1787,
+            "Name": "UseTransactions",
+            "Value": true,
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          },
+          {
+            "Id": 8927,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1787,
+            "Name": "SqlQuery",
+            "Value": "-- AD012872 health.sql.serverChecks: one Warning when the server checks cannot run.\r\n-- @Reason and @LoginName come from the SQL Server Checks Gate workflow ('ok' | 'permission' | 'azure').\r\n-- Title, Details and Instructions differ by case, so they are returned as data for the alert templates.\r\nDECLARE @Checks nvarchar(200) = N'SQL Server Disk Space, SQL Server Deadlocks, SQL Server Blocking, SQL Server CPU';\r\nDECLARE @Login nvarchar(300) = REPLACE(REPLACE(REPLACE(ISNULL(@LoginName, N''), N'&', N'&amp;'), N'<', N'&lt;'), N'>', N'&gt;');\r\n\r\nSELECT\r\n(\r\n    SELECT\r\n        'serverChecks' AS resourceId,\r\n        'Warning' AS severity,\r\n        JSON_QUERY((\r\n            SELECT\r\n                CASE @Reason\r\n                    WHEN 'azure' THEN N'Some SQL Server Health Checks Are Not Available'\r\n                    ELSE N'Some SQL Server Health Checks Cannot Run'\r\n                END AS Title,\r\n                CASE @Reason\r\n                    WHEN 'azure' THEN N'Not available on Azure SQL Database: ' + @Checks + N'.'\r\n                    ELSE N'Skipped checks: ' + @Checks + N'.'\r\n                END AS Details,\r\n                CASE @Reason\r\n                    WHEN 'azure' THEN\r\n                        N'<p>Azure SQL Database does not provide the server-level information these health checks use.</p>'\r\n                      + N'<p><strong>Issue</strong></p>'\r\n                      + N'<p>Azure SQL Database manages the server for you and does not expose server-level disk, CPU, deadlock and blocking information to the database.</p>'\r\n                      + N'<p><strong>How to resolve</strong></p>'\r\n                      + N'<p>No action is needed. Use the monitoring in the Azure portal (Metrics, Query Performance Insight) to watch CPU, storage and deadlocks. Mark this alert as completed to dismiss it.</p>'\r\n                    ELSE\r\n                        N'<p>The database user does not have permission to read SQL Server''s performance information, so some health checks are skipped.</p>'\r\n                      + N'<p><strong>Issue</strong></p>'\r\n                      + N'<p>These checks read server-level information that the database owner role does not include.</p>'\r\n                      + N'<p><strong>How to resolve</strong></p>'\r\n                      + N'<p>Ask your database administrator to run, on the SQL Server (connected to <code>master</code>):</p>'\r\n                      -- brackets as entities: the alert engine applies tokens recursively, and [login] could\r\n                      -- otherwise be read as a token and blanked\r\n                      + N'<p><code>GRANT VIEW SERVER STATE TO &#91;' + @Login + N'&#93;;</code></p>'\r\n                      + N'<p>On SQL Server 2022 and later, this narrower permission is enough:</p>'\r\n                      + N'<p><code>GRANT VIEW SERVER PERFORMANCE STATE TO &#91;' + @Login + N'&#93;;</code></p>'\r\n                      + N'<p>This permission only allows reading performance and status information. It does not allow changing data or settings.</p>'\r\n                      + N'<p><strong>Shared SQL Servers</strong></p>'\r\n                      + N'<p>Do not grant this permission if the SQL Server hosts databases for other organizations. It lets this site''s login see other databases'' sessions and query text, and the CPU check would include their load. In that case, leave the permission off and mark this alert as completed. Sites hosted by Plant an App run on shared SQL Servers, so this permission is not granted there.</p>'\r\n                END AS Instructions\r\n            FOR JSON PATH, WITHOUT_ARRAY_WRAPPER\r\n        )) AS properties\r\n    WHERE @Reason IN ('permission', 'azure')\r\n    FOR JSON PATH\r\n) AS PAASysAlerts;\r\n",
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          },
+          {
+            "Id": 8928,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1787,
+            "Name": "OnError",
+            "Value": {
+              "Id": 2467,
+              "GlobalId": "c4e22b66-cd0a-4130-b88d-979ec7180ebf",
+              "Actions": [],
+              "IsInvalid": false
+            },
+            "ActionStackId": 2467,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          },
+          {
+            "Id": 8929,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1787,
+            "Name": "ShowErrors",
+            "Value": true,
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          },
+          {
+            "Id": 8930,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1787,
+            "Name": "DbConnector",
+            "Value": {
+              "Entry": "",
+              "Group": "",
+              "EntireGroup": false,
+              "Type": "Database",
+              "IsExpression": false,
+              "Expression": ""
+            },
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          },
+          {
+            "Id": 8931,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1787,
+            "Name": "BindTokens",
+            "Value": [
+              {
+                "name": "Reason",
+                "value": "[Gate:Reason]"
+              },
+              {
+                "name": "LoginName",
+                "value": "[Gate:LoginName]"
+              }
+            ],
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          },
+          {
+            "Id": 8932,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1787,
+            "Name": "OutputTokenName",
+            "Value": "AlertsJson",
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          },
+          {
+            "Id": 8933,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1787,
+            "Name": "ExtractColumns",
+            "Value": [],
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          }
+        ],
+        "Parameters": {},
+        "Metadata": {},
+        "HasActionParameters": false
+      }
+    ],
+    "IsInvalid": false
+  },
+  "ActionStackId": 0,
+  "CreatedBy": -1,
+  "CreatedOn": "2026-12-01T02:00:00+02:00",
+  "LastModifiedBy": -1,
+  "LastModifiedOn": "2026-12-01T02:00:00+02:00",
+  "DiagramXML": null,
+  "IsCorrupted": false,
+  "NamespaceUid": "7c267b0c-9d16-4d75-a1b6-11276424627e"
+}

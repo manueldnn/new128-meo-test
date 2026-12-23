@@ -1,0 +1,25 @@
+{
+  "globalId": "c87aa991-f8dc-4cdd-9cd9-abd335a2abf8",
+  "namespace": {
+    "globalId": "20679065-bb16-4d6c-9c68-2c45185d30a6",
+    "name": "PAASysUpdates",
+    "description": "",
+    "isSystem": true
+  },
+  "name": "NextDNNVersion",
+  "description": "",
+  "defaultValue": "",
+  "cacheTimeSec": 0,
+  "cacheLayer": "global",
+  "replaceTokens": false,
+  "decodeHtml": false,
+  "stripHtmlTags": false,
+  "src": {
+    "type": "execworkflow",
+    "workflowUid": "84650210-1219-4946-b846-a24c7ac7185f",
+    "defaultOutputField": "Version",
+    "params": [
+      "NextPAAVersion"
+    ]
+  }
+}

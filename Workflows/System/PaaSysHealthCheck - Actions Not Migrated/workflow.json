@@ -1,0 +1,208 @@
+{
+  "InputFields": [],
+  "OutputFields": [
+    {
+      "Id": 75,
+      "Name": "AlertsJson",
+      "DefaultValue": "[AlertsJson=[]]",
+      "Type": "Output",
+      "InputType": "Text",
+      "EntityVersionId": null,
+      "WorkflowId": 61,
+      "ContractFieldId": null,
+      "IsDeleted": false,
+      "Required": false,
+      "Description": null,
+      "OrderIndex": 0
+    }
+  ],
+  "Id": 61,
+  "GlobalId": "5fec94ac-0614-49f8-8db0-72f967ff2888",
+  "ContractId": null,
+  "ConfigGenerationGlobalId": "5fec94ac-0614-49f8-8db0-72f967ff2888",
+  "EnvironmentId": 1,
+  "Name": "PaaSysHealthCheck - Actions Not Migrated",
+  "Description": "System Workflow - HealthCheck Actions Not Migrated To Action Parameters",
+  "IsDebug": false,
+  "IsSystem": true,
+  "ActionList": {
+    "Id": 2401,
+    "GlobalId": "d8de6155-c40b-4357-aaba-209fe47645fd",
+    "Actions": [
+      {
+        "Id": 1726,
+        "GlobalId": "00000000-0000-0000-0000-000000000000",
+        "Description": "Run SQL Query",
+        "ActionErrorMessage": null,
+        "ActionStackId": 2401,
+        "ActionType": "RunSql",
+        "Condition": null,
+        "IsDeleted": false,
+        "IsDisabled": false,
+        "OrderIndex": 0,
+        "DiagramUID": "Activity_1ib3kx0",
+        "ActionParameters": [
+          {
+            "Id": 8527,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1726,
+            "Name": "ConnectionString",
+            "Value": null,
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          },
+          {
+            "Id": 8528,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1726,
+            "Name": "QueryTimeout",
+            "Value": null,
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          },
+          {
+            "Id": 8529,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1726,
+            "Name": "UseTransactions",
+            "Value": true,
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          },
+          {
+            "Id": 8530,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1726,
+            "Name": "SqlQuery",
+            "Value": "-- AD012886: actions whose settings were never migrated to paa.ActionParameters (one alert per action list).\r\n-- An action is not migrated when MigrateParametersJson holds real JSON (not NULL, '' or '{}') and it has no\r\n-- ActionParameters rows. These actions run without their settings, and the next major version drops the column.\r\nSET NOCOUNT ON;\r\n-- @Owners lists every place that points at a top-level action stack. Nested stacks (On Error lists and the like,\r\n-- referenced from paa.ActionParameters.ActionStackId) are walked up to their top-level stack before the lookup.\r\n-- {databaseOwner}/{objectQualifier} are DNN tokens; the test runner replaces them.\r\n\r\nDECLARE @Owners TABLE (\r\n    StackId   int           NOT NULL,\r\n    OwnerType nvarchar(50)  NOT NULL,   -- Workflow, Form, Listing, API Method, Automation Job, User Guide, OpenID Connect\r\n    OwnerId   int           NULL,       -- workflow / method / job / guide / provider id\r\n    OwnerName nvarchar(500) NULL,\r\n    EventName nvarchar(500) NULL,       -- which action list of the owner\r\n    ModuleId  int           NULL        -- forms and listings\r\n);\r\n\r\nINSERT @Owners (StackId, OwnerType, OwnerId, OwnerName, EventName, ModuleId)\r\n-- Workflows\r\nSELECT w.ActionStackId, N'Workflow', w.Id, w.Name, N'Actions', NULL\r\nFROM {databaseOwner}[{objectQualifier}PlantAnApp_Workflows_Workflows] w\r\nWHERE w.ActionStackId > 0\r\n\r\n-- Forms: form events\r\nUNION ALL\r\nSELECT v.StackId, N'Form', s.ModuleId, NULL, v.EventName, s.ModuleId\r\nFROM paa.ActionFormSettings s\r\nCROSS APPLY (VALUES\r\n    (s.OnPageLoadActionStackId,         N'On Page Load'),\r\n    (s.OnPreInitActionStackId,          N'On Pre Init'),\r\n    (s.OnInitActionStackId,             N'On Init'),\r\n    (s.OnValidationFailedActionStackId, N'On Validation Failed'),\r\n    (s.OnTabEnterActionStackId,         N'On Tab Enter'),\r\n    (s.OnTabLeaveActionStackId,         N'On Tab Leave')\r\n) v (StackId, EventName)\r\nWHERE v.StackId > 0\r\n\r\n-- Forms: buttons and other fields with On Click actions\r\nUNION ALL\r\nSELECT f.OnClickActionStackId, N'Form', f.ModuleId, NULL,\r\n       CONCAT(N'Field \"', COALESCE(NULLIF(f.Title, N''), f.Name), N'\" On Click'), f.ModuleId\r\nFROM {databaseOwner}[{objectQualifier}avtActionForm_FormFields] f\r\nWHERE f.OnClickActionStackId > 0\r\n\r\n-- Listings: listing events\r\nUNION ALL\r\nSELECT v.StackId, N'Listing', s.ModuleId, NULL, v.EventName, s.ModuleId\r\nFROM paa.ListingSettings s\r\nCROSS APPLY (VALUES\r\n    (s.OnDragAndDropActionStackId,          N'On Drag and Drop'),\r\n    (s.OnLockInEditFinalActionStackId,      N'On Lock In Edit (final)'),\r\n    (s.OnLockInEditForEachRowActionStackId, N'On Lock In Edit (each row)')\r\n) v (StackId, EventName)\r\nWHERE v.StackId > 0\r\n\r\n-- Listings: grid and item buttons\r\nUNION ALL\r\nSELECT v.StackId, N'Listing', b.ModuleId, NULL,\r\n       CONCAT(N'Button \"', COALESCE(NULLIF(b.Title, N''), b.Name), N'\" ', v.EventName), b.ModuleId\r\nFROM {databaseOwner}[{objectQualifier}DnnSharp_ActionGrid_Buttons] b\r\nCROSS APPLY (VALUES\r\n    (b.OnItemClickActionStackId,      N'On Click'),\r\n    (b.OnBulkClickActionStackId,      N'On Bulk Click'),\r\n    (b.OnBulkClickAfterActionStackId, N'After Bulk Click')\r\n) v (StackId, EventName)\r\nWHERE v.StackId > 0\r\n\r\n-- API Endpoint methods\r\nUNION ALL\r\nSELECT v.StackId, N'API Method', m.Id, CONCAT(m.Name, N' (', m.HttpMethod, N' ', m.UrlPath, N')'), v.EventName, NULL\r\nFROM {databaseOwner}[{objectQualifier}DnnSharp_DnnApiEndpoint_Methods] m\r\nCROSS APPLY (VALUES (m.OnExecuteActionStackId, N'On Execute'), (m.OnErrorActionStackId, N'On Error')) v (StackId, EventName)\r\nWHERE v.StackId > 0\r\n\r\n-- Automation (scheduler) jobs\r\nUNION ALL\r\nSELECT v.StackId, N'Automation Job', j.Id, j.Name, v.EventName, NULL\r\nFROM {databaseOwner}[{objectQualifier}DnnSharp_SharpScheduler_Jobs] j\r\nCROSS APPLY (VALUES (j.OnExecuteActionStackId, N'On Execute'), (j.OnErrorActionStackId, N'On Error')) v (StackId, EventName)\r\nWHERE v.StackId > 0\r\n\r\n-- User guides (InfoBox step buttons)\r\nUNION ALL\r\nSELECT b.OnClickActionStackId, N'User Guide', g.Id, g.Title,\r\n       CONCAT(N'Step \"', st.Title, N'\" button \"', COALESCE(NULLIF(b.Title, N''), b.Name), N'\" On Click'), NULL\r\nFROM {databaseOwner}[{objectQualifier}DnnSharp_InfoBox_Buttons] b\r\nLEFT JOIN {databaseOwner}[{objectQualifier}DnnSharp_InfoBox_Steps] st ON st.Id = b.StepId\r\nLEFT JOIN {databaseOwner}[{objectQualifier}DnnSharp_InfoBox_Guides] g ON g.Id = st.GuideId\r\nWHERE b.OnClickActionStackId > 0;\r\n\r\n-- OpenID Connect providers: optional module, so only when its table exists.\r\nIF OBJECT_ID(N'{databaseOwner}[{objectQualifier}DnnSharp_Authorization_OpenIdConnect_ProviderSettings]') IS NOT NULL\r\n    INSERT @Owners (StackId, OwnerType, OwnerId, OwnerName, EventName, ModuleId)\r\n    EXEC sp_executesql N'\r\n        SELECT v.StackId, N''OpenID Connect'', p.Id, NULL, v.EventName, NULL\r\n        FROM {databaseOwner}[{objectQualifier}DnnSharp_Authorization_OpenIdConnect_ProviderSettings] p\r\n        CROSS APPLY (VALUES (p.OnAuthorizedActionStackId, N''On Authorized''), (p.OnMatchExistingUserActionStackId, N''On Match Existing User'')) v (StackId, EventName)\r\n        WHERE v.StackId > 0';\r\n\r\n-- Forms and listings count only while their module exists (a module in the Recycle Bin still exists; emptying the\r\n-- bin deletes it, which closes the alert). Deleting a module leaves its form fields behind with ModuleId NULL.\r\nDELETE o\r\nFROM @Owners o\r\nWHERE o.OwnerType IN (N'Form', N'Listing')\r\n  AND (o.ModuleId IS NULL\r\n       OR NOT EXISTS (SELECT 1 FROM {databaseOwner}[{objectQualifier}Modules] m WHERE m.ModuleID = o.ModuleId));\r\n\r\n-- An action is \"not migrated\" when MigrateParametersJson holds real JSON (not NULL, '' or '{}') and it has no\r\n-- ActionParameters rows. Editors that save '{}' (or other JSON) next to real rows are migrated and are ignored.\r\n\r\nDECLARE @Alerts TABLE (\r\n    StackId int, TopStackId int, IsNested bit,\r\n    AffectedActions int, TotalActions int, IsPartial bit, ActionTypes nvarchar(max),\r\n    OwnerType nvarchar(50), OwnerId int, OwnerName nvarchar(500), EventName nvarchar(500), OwnerCount int,\r\n    ModuleId int, ModuleTitle nvarchar(500), PageName nvarchar(500), PageNumber int, PortalId int, PortalName nvarchar(500), InRecycleBin bit,\r\n    Location nvarchar(max), Resolution nvarchar(max)\r\n);\r\n\r\n;WITH ActionState AS (\r\n    SELECT a.ActionStackId, a.ActionType, r.HasRows,\r\n           NotMigrated = CASE WHEN a.MigrateParametersJson IS NOT NULL\r\n                               AND LTRIM(RTRIM(a.MigrateParametersJson)) NOT IN (N'', N'{}')\r\n                               AND r.HasRows = 0\r\n                              THEN 1 ELSE 0 END,\r\n           -- Migrated: has parameter rows, or the old column was cleared. Actions with no settings at all\r\n           -- ('{}' and no rows) count as neither, so they don't make a stack look partially migrated.\r\n           Migrated = CASE WHEN r.HasRows = 1 OR a.MigrateParametersJson IS NULL THEN 1 ELSE 0 END\r\n    FROM paa.Actions a\r\n    CROSS APPLY (SELECT HasRows = CASE WHEN EXISTS (SELECT 1 FROM paa.ActionParameters p WHERE p.ActionId = a.Id) THEN 1 ELSE 0 END) r\r\n    WHERE a.ActionStackId IS NOT NULL\r\n),\r\nAffected AS (\r\n    SELECT ActionStackId AS StackId,\r\n           AffectedActions = SUM(NotMigrated),\r\n           TotalActions    = COUNT(*),\r\n           MigratedActions = SUM(Migrated),\r\n           ActionTypes     = STUFF((SELECT N', ' + x.ActionType\r\n                              FROM (SELECT DISTINCT s2.ActionType FROM ActionState s2\r\n                                    WHERE s2.ActionStackId = s.ActionStackId AND s2.NotMigrated = 1) x\r\n                              ORDER BY x.ActionType\r\n                              FOR XML PATH(''), TYPE).value('.', 'NVARCHAR(MAX)'), 1, 2, N'')\r\n    FROM ActionState s\r\n    GROUP BY ActionStackId\r\n    HAVING SUM(NotMigrated) > 0\r\n),\r\nUp AS (   -- walk nested stacks (On Error lists etc.) up to the top-level stack an owner points at\r\n    SELECT f.StackId, f.StackId AS TopStackId, 0 AS Depth FROM Affected f\r\n    UNION ALL\r\n    SELECT u.StackId, pa.ActionStackId, u.Depth + 1\r\n    FROM Up u\r\n    JOIN paa.ActionParameters p ON p.ActionStackId = u.TopStackId\r\n    JOIN paa.Actions pa ON pa.Id = p.ActionId\r\n    WHERE u.Depth < 20 AND pa.ActionStackId IS NOT NULL\r\n),\r\nTop1 AS (\r\n    SELECT StackId, TopStackId, ROW_NUMBER() OVER (PARTITION BY StackId ORDER BY Depth DESC) AS rn FROM Up\r\n)\r\nINSERT @Alerts\r\nSELECT f.StackId, t.TopStackId, IIF(t.TopStackId <> f.StackId, 1, 0),\r\n       f.AffectedActions, f.TotalActions, IIF(f.MigratedActions > 0, 1, 0), f.ActionTypes,\r\n       o.OwnerType, o.OwnerId, o.OwnerName, o.EventName, oc.Cnt,\r\n       o.ModuleId, loc.ModuleTitle, loc.PageName, loc.PageNumber, loc.PortalId, loc.PortalName, ISNULL(loc.InRecycleBin, 0),\r\n       NULL, NULL\r\nFROM Affected f\r\nJOIN Top1 t ON t.StackId = f.StackId AND t.rn = 1\r\n-- Stacks nothing points at never run, so they are left out (CROSS APPLY).\r\nCROSS APPLY (SELECT TOP (1) * FROM @Owners o WHERE o.StackId = t.TopStackId ORDER BY o.OwnerType, o.EventName) o\r\nOUTER APPLY (SELECT COUNT(*) AS Cnt FROM @Owners o2 WHERE o2.StackId = t.TopStackId) oc\r\nOUTER APPLY (   -- forms and listings: where the module is placed (live placements first)\r\n    SELECT TOP (1)\r\n        tm.ModuleTitle, tb.TabName AS PageName, tb.TabID AS PageNumber, tb.PortalID AS PortalId, pl.PortalName,\r\n        InRecycleBin = CAST(IIF(tm.IsDeleted = 1 OR tb.IsDeleted = 1 OR m.IsDeleted = 1, 1, 0) AS bit)\r\n    FROM {databaseOwner}[{objectQualifier}Modules] m\r\n    JOIN {databaseOwner}[{objectQualifier}TabModules] tm ON tm.ModuleID = m.ModuleID\r\n    JOIN {databaseOwner}[{objectQualifier}Tabs] tb ON tb.TabID = tm.TabID\r\n    OUTER APPLY (\r\n        SELECT TOP (1) l.PortalName FROM {databaseOwner}[{objectQualifier}PortalLocalization] l\r\n        WHERE l.PortalID = tb.PortalID\r\n        ORDER BY CASE WHEN l.CultureCode = N'en-US' THEN 0 ELSE 1 END, l.CultureCode\r\n    ) pl\r\n    WHERE o.ModuleId IS NOT NULL AND m.ModuleID = o.ModuleId\r\n    ORDER BY IIF(tm.IsDeleted = 1 OR tb.IsDeleted = 1 OR m.IsDeleted = 1, 1, 0), tb.TabID\r\n) loc\r\nOPTION (MAXRECURSION 100);\r\n\r\n-- Readable location for the alert text.\r\nUPDATE @Alerts SET Location =\r\n    CASE OwnerType\r\n        WHEN N'Form'           THEN CONCAT(N'Form \"', ModuleTitle, N'\" on page \"', PageName, N'\" (portal ', PortalName, N'), ', EventName)\r\n        WHEN N'Listing'        THEN CONCAT(N'Listing \"', ModuleTitle, N'\" on page \"', PageName, N'\" (portal ', PortalName, N'), ', EventName)\r\n        WHEN N'Workflow'       THEN CONCAT(N'Workflow \"', OwnerName, N'\"')\r\n        WHEN N'API Method'     THEN CONCAT(N'API method ', OwnerName, N', ', EventName)\r\n        WHEN N'Automation Job' THEN CONCAT(N'Automation job \"', OwnerName, N'\", ', EventName)\r\n        WHEN N'User Guide'     THEN CONCAT(N'User guide \"', OwnerName, N'\", ', EventName)\r\n        WHEN N'OpenID Connect' THEN CONCAT(N'OpenID Connect provider #', OwnerId, N', ', EventName)\r\n    END\r\n    + IIF(IsNested = 1, N' (in a nested action list)', N'')\r\n    + IIF(InRecycleBin = 1, N' - module is in the Recycle Bin', N'');\r\n\r\n-- What to do about it (HTML, shown in the alert instructions).\r\nUPDATE @Alerts SET Resolution =\r\n    CASE WHEN InRecycleBin = 1\r\n         THEN CONCAT(N'<p>This ', LOWER(OwnerType), N' is in the Recycle Bin. Empty the Recycle Bin (Persona Bar &gt; Content &gt; Recycle Bin) ',\r\n                     N'to delete it permanently, and this alert will close. If you still need it, restore it and contact Plant an App Support instead.</p>')\r\n         ELSE CONCAT(N'<p>Contact Plant an App Support before upgrading, quoting action list <strong>#', StackId, N'</strong>.',\r\n                     IIF(IsPartial = 1, N' Some of the actions in this list were migrated and some were not, so it needs to be repaired by hand.', N''),\r\n                     N'</p>')\r\n    END;\r\n\r\nSELECT (\r\n    SELECT\r\n        resourceId = CAST(StackId AS nvarchar(20)),\r\n        severity   = N'Critical',\r\n        properties = JSON_QUERY((\r\n            SELECT StackId, TopStackId, IsNested, AffectedActions, TotalActions, IsPartial, ActionTypes,\r\n                   OwnerType, OwnerId, OwnerName, EventName,\r\n                   ModuleId, ModuleTitle, PageName, PageNumber, PortalId, PortalName, InRecycleBin,\r\n                   Location, Resolution,\r\n                   paa_preventMajorUpgrades = N'true'\r\n            FOR JSON PATH, WITHOUT_ARRAY_WRAPPER\r\n        ))\r\n    FROM @Alerts\r\n    ORDER BY StackId\r\n    FOR JSON PATH\r\n) AS PAASysAlerts;\r\n",
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          },
+          {
+            "Id": 8531,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1726,
+            "Name": "OnError",
+            "Value": {
+              "Id": 2402,
+              "GlobalId": "50edffed-5522-4990-8ddd-35f758a622a3",
+              "Actions": [],
+              "IsInvalid": false
+            },
+            "ActionStackId": 2402,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          },
+          {
+            "Id": 8532,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1726,
+            "Name": "ShowErrors",
+            "Value": null,
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          },
+          {
+            "Id": 8533,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1726,
+            "Name": "DbConnector",
+            "Value": {
+              "Entry": "",
+              "Group": "",
+              "EntireGroup": false,
+              "Type": "Database",
+              "IsExpression": false,
+              "Expression": ""
+            },
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          },
+          {
+            "Id": 8534,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1726,
+            "Name": "BindTokens",
+            "Value": [
+              {
+                "name": "ConfigURL",
+                "value": "[ConfigURL]"
+              }
+            ],
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          },
+          {
+            "Id": 8535,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1726,
+            "Name": "OutputTokenName",
+            "Value": "AlertsJson",
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          },
+          {
+            "Id": 8536,
+            "GlobalId": "00000000-0000-0000-0000-000000000000",
+            "ActionId": 1726,
+            "Name": "ExtractColumns",
+            "Value": [],
+            "ActionStackId": null,
+            "ParentParameterId": null,
+            "IsExpression": false,
+            "OrderIndex": 0,
+            "LastModified": "0001-01-01T00:00:00+00:00",
+            "LastModifiedBy": null
+          }
+        ],
+        "Parameters": {},
+        "Metadata": {},
+        "HasActionParameters": false
+      }
+    ],
+    "IsInvalid": false
+  },
+  "ActionStackId": 0,
+  "CreatedBy": -1,
+  "CreatedOn": "2026-11-25T02:00:00+02:00",
+  "LastModifiedBy": -1,
+  "LastModifiedOn": "2026-11-25T02:00:00+02:00",
+  "DiagramXML": null,
+  "IsCorrupted": false,
+  "NamespaceUid": "7c267b0c-9d16-4d75-a1b6-11276424627e"
+}
